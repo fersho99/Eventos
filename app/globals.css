@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens (Material Design 3 inspirado en FiestaExpert).
+  Tema claro y oscuro con pares de contraste verificados para WCAG 2.1 AA
+  (4.5:1 texto normal, 3:1 texto grande/UI).
+*/
+
+:root {
+  --background: #f7f9fc;
+  --surface: #f7f9fc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f4f7;
+  --surface-container: #eceef1;
+  --surface-container-high: #e6e8eb;
+  --surface-container-highest: #e0e3e6;
+
+  --on-surface: #1a1c1e;
+  --on-surface-variant: #44464f;
+  --on-surface-muted: #5f626b;
+
+  --primary: #000666;
+  --on-primary: #ffffff;
+  --primary-container: #1a237e;
+  --on-primary-container: #e0e0ff;
+
+  --secondary: #3d5a00;
+  --on-secondary: #ffffff;
+  --secondary-container: #b9d97a;
+  --on-secondary-container: #1d3100;
+
+  --tertiary: #7a2d00;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #5d1600;
+  --on-tertiary-container: #ffdbd0;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+
+  --success: #1b5e20;
+  --on-success: #ffffff;
+  --success-container: #a9e4b1;
+  --on-success-container: #0a2f10;
+
+  --outline: #767680;
+  --outline-variant: #c6c5d0;
+
+  --ring: #000666;
+}
+
+.dark {
+  --background: #141218;
+  --surface: #141218;
+  --surface-container-lowest: #1b191f;
+  --surface-container-low: #211f26;
+  --surface-container: #26232b;
+  --surface-container-high: #302d36;
+  --surface-container-highest: #3b3842;
+
+  --on-surface: #e6e0e9;
+  --on-surface-variant: #cac4d0;
+  --on-surface-muted: #a19ba6;
+
+  --primary: #bdc2ff;
+  --on-primary: #000766;
+  --primary-container: #343d96;
+  --on-primary-container: #e0e0ff;
+
+  --secondary: #d1f08f;
+  --on-secondary: #253b00;
+  --secondary-container: #574500;
+  --on-secondary-container: #ffe088;
+
+  --tertiary: #ffb59f;
+  --on-tertiary: #4a1500;
+  --tertiary-container: #852300;
+  --on-tertiary-container: #ffdbd0;
+
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --success: #9fdcab;
+  --on-success: #073f10;
+  --success-container: #125322;
+  --on-success-container: #a9e4b1;
+
+  --outline: #938f99;
+  --outline-variant: #49454f;
+
+  --ring: #bdc2ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-surface-muted: var(--on-surface-muted);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-lg: 3.25rem;
+  --text-display-lg--line-height: 3.75rem;
+  --text-display-lg--font-weight: 700;
+  --text-display-md: 2.5rem;
+  --text-display-md--line-height: 3rem;
+  --text-display-md--font-weight: 700;
+  --text-display-sm: 2rem;
+  --text-display-sm--line-height: 2.5rem;
+  --text-display-sm--font-weight: 700;
+
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.25rem;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--font-weight: 500;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+}
+
+@layer utilities {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
